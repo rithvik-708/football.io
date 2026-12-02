@@ -1,0 +1,110 @@
+.timeline {
+  position: relative;
+  --rail-x: calc(25% - 12px);
+}
+.list {
+  display: grid;
+  gap: clamp(64px, 8vw, 112px);
+}
+.rail {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: var(--rail-x);
+  width: 1px;
+  background: var(--line);
+}
+.railFill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px rgba(101, 240, 181, 0.6);
+  transform-origin: top;
+}
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+  gap: 0 48px;
+}
+.node {
+  position: absolute;
+  left: calc(var(--rail-x) - 6px);
+  top: 4px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  transition: border-color 0.5s var(--ease), box-shadow 0.5s var(--ease), background-color 0.5s var(--ease);
+}
+.active .node {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft), 0 0 18px var(--accent);
+}
+.when {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding-right: 40px;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.dates {
+  color: var(--text);
+}
+.body {
+  min-width: 0;
+}
+.org {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--accent);
+}
+.role {
+  font-size: var(--step-3);
+  margin-top: 8px;
+}
+.summary {
+  color: var(--muted);
+  margin-top: 14px;
+  max-width: 60ch;
+  font-size: var(--step-1);
+}
+.points {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0;
+  max-width: 68ch;
+}
+.points li {
+  position: relative;
+  padding-left: 26px;
+}
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 14px;
+  height: 1px;
+  background: var(--accent);
+}
+@media (max-width: 860px) {
+  .timeline {
+    --rail-x: 6px;
+  }
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 36px;
+    gap: 14px;
+  }
+  .node {
+    left: 0;
+  }
+  .when {
+    padding-right: 0;
+  }
+}

@@ -1,0 +1,49 @@
+.dot,
+.ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+}
+.ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(101, 240, 181, 0.45);
+  transition: transform 0.35s var(--ease), background-color 0.35s, border-radius 0.35s, border-color 0.35s;
+}
+.on {
+  opacity: 1;
+}
+.hot::after {
+  transform: scale(1.6);
+  background: rgba(101, 240, 181, 0.08);
+  border-color: var(--accent);
+}
+.text::after {
+  transform: scaleX(0.1) scaleY(0.7);
+  border-radius: 2px;
+  background: var(--accent);
+}
+@media (hover: none), (pointer: coarse) {
+  .dot,
+  .ring {
+    display: none;
+  }
+}

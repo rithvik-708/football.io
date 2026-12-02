@@ -1,0 +1,93 @@
+.viz {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-mono);
+  overflow: visible;
+}
+.box {
+  fill: rgba(255, 255, 255, 0.025);
+  stroke: var(--line-2);
+  stroke-width: 1;
+  transition: stroke 0.4s var(--ease), fill 0.4s var(--ease);
+}
+.boxCore {
+  fill: rgba(101, 240, 181, 0.06);
+  stroke: var(--accent-line);
+}
+.boxBlue {
+  fill: rgba(99, 179, 255, 0.06);
+  stroke: rgba(99, 179, 255, 0.35);
+}
+.label {
+  fill: var(--text);
+  font-size: 11px;
+}
+.small {
+  fill: var(--muted);
+  font-size: 9px;
+}
+.tiny {
+  fill: var(--faint);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.accentText {
+  fill: var(--accent);
+}
+.blueText {
+  fill: var(--accent-2);
+}
+.wire {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1;
+}
+.wireDash {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.wireAccent {
+  fill: none;
+  stroke: var(--accent-line);
+  stroke-width: 1;
+}
+.packet {
+  fill: var(--accent-2);
+}
+.packetGlow {
+  fill: rgba(99, 179, 255, 0.25);
+}
+.packetMint {
+  fill: var(--accent);
+}
+.lane {
+  fill: var(--accent);
+}
+.thread {
+  fill: var(--accent-2);
+}
+.arrow {
+  fill: rgba(255, 255, 255, 0.35);
+}
+.detail {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.playing .detail {
+  opacity: 1;
+}
+.playing .box {
+  stroke: rgba(255, 255, 255, 0.24);
+}
+.playing .boxCore {
+  stroke: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail {
+    opacity: 1;
+  }
+}

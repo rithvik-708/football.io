@@ -2,21 +2,23 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import styles from "./MagneticButton.module.css";
 
 type Props = {
   children: ReactNode;
-  href?: string;
+  href: string;
   variant?: "solid" | "outline";
-  className?: string;
-  onClick?: () => void;
+  download?: string;
+  external?: boolean;
+  ariaLabel?: string;
 };
 
 /**
- * CTA that leans toward the cursor and fills on hover. Magnetism only runs on
- * fine pointers with motion allowed; touch users get a normal button.
+ * Link-styled CTA that leans toward the cursor. Magnetism only runs on fine
+ * pointers with motion allowed; everyone else gets a normal link.
  */
-export function MagneticButton({ children, href, variant = "solid", className = "", onClick }: Props) {
-  const ref = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
+export function MagneticButton({ children, href, variant = "solid", download, external, ariaLabel }: Props) {
+  const ref = useRef<HTMLAnchorElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
@@ -25,20 +27,19 @@ export function MagneticButton({ children, href, variant = "solid", className = 
       const label = labelRef.current;
       if (!el || !label) return;
       const mm = gsap.matchMedia();
-      mm.add("(hover: hover) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
         const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3.out" });
         const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3.out" });
         const lxTo = gsap.quickTo(label, "x", { duration: 0.6, ease: "power3.out" });
         const lyTo = gsap.quickTo(label, "y", { duration: 0.6, ease: "power3.out" });
-
         const move = (e: PointerEvent) => {
           const r = el.getBoundingClientRect();
           const dx = e.clientX - (r.left + r.width / 2);
           const dy = e.clientY - (r.top + r.height / 2);
-          xTo(dx * 0.3);
-          yTo(dy * 0.4);
-          lxTo(dx * 0.12);
-          lyTo(dy * 0.16);
+          xTo(dx * 0.25);
+          yTo(dy * 0.35);
+          lxTo(dx * 0.1);
+          lyTo(dy * 0.14);
         };
         const leave = () => {
           xTo(0);
@@ -53,38 +54,25 @@ export function MagneticButton({ children, href, variant = "solid", className = 
           el.removeEventListener("pointerleave", leave);
         };
       });
+      return () => mm.revert();
     },
     { scope: ref },
   );
 
-  const base =
-    "group relative inline-flex min-h-14 items-center justify-center overflow-hidden rounded-full px-9 text-sm font-semibold uppercase tracking-[0.18em] transition-colors duration-500";
-  const look =
-    variant === "solid"
-      ? "bg-accent text-ink"
-      : "border border-white/25 text-fg hover:border-accent hover:text-ink";
-
-  const inner = (
-    <>
-      <span
-        aria-hidden
-        className={`absolute inset-0 translate-y-full rounded-full transition-transform duration-500 ease-expo group-hover:translate-y-0 ${
-          variant === "solid" ? "bg-white" : "bg-accent"
-        }`}
-      />
-      <span ref={labelRef} className="relative">
+  return (
+    <a
+      ref={ref}
+      href={href}
+      download={download}
+      aria-label={ariaLabel}
+      className={`${styles.btn} ${variant === "solid" ? styles.solid : styles.outline}`}
+      data-cursor="link"
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      <span className={styles.fill} aria-hidden />
+      <span ref={labelRef} className={styles.label}>
         {children}
       </span>
-    </>
-  );
-
-  return href ? (
-    <a ref={ref} href={href} className={`${base} ${look} ${className}`} onClick={onClick}>
-      {inner}
     </a>
-  ) : (
-    <button ref={ref} type="button" className={`${base} ${look} ${className}`} onClick={onClick}>
-      {inner}
-    </button>
   );
 }
